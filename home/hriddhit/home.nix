@@ -1,4 +1,4 @@
-{ pkgs, codexPackage, ... }:
+{ pkgs, pkgsUnstable, aiPkgs, ... }:
 
 {
   imports = [
@@ -27,9 +27,15 @@
     discord
     zoom
     stremio-linux-shell
-  ]) ++ ([
-    codexPackage
-  ]);
+  ]) ++ (with aiPkgs; [
+    codex
+    chatgpt
+    claude-code
+    claude-desktop
+    antigravity-cli
+  ]) ++ [
+    antigravityPkgs.antigravity
+  ];
 
   programs.git = {
     enable = true;

@@ -4,6 +4,8 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    llm-agents.url = "github:numtide/llm-agents.nix";
+    antigravity.url = "github:Hy4ri/antigravity-flake";
 
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
@@ -21,7 +23,9 @@
     nixpkgs, 
     nixpkgs-unstable,
     home-manager, 
-    zen-browser 
+    zen-browser,
+    llm-agents,
+    antigravity
   }: {
     nixosConfigurations.iitk-lab = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
@@ -44,7 +48,13 @@
           };
 
           home-manager.extraSpecialArgs = {
-            codexPackage = nixpkgs-unstable.legacyPackages.x86_64-linux.codex;
+            pkgsUnstable = import nixpkgs-unstable {
+              system = "x86_64-linux";
+              config.allowUnfree = true;
+            };
+
+            aiPkgs = llm-agents.packages.x86_64-linux;
+            antigravityPkgs = antigravity.packages.x86_64-linux;
           };
 	}
       ];
