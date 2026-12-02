@@ -1,10 +1,21 @@
-{ ... }:
+{ pkgs, ... }:
 
-{  
-  home.file.".local/bin/iitk-net" = {
-    source = ./scripts/iitk-net;
-    executable = true;
+let
+  iitk-net = pkgs.writeShellApplication {
+    name = "iitk-net";
+    runtimeInputs = with pkgs; [
+      coreutils
+      curl
+      gnugrep
+      gnused
+    ];
+    bashOptions = [ "nounset" ];
+    inheritPath = false;
+    text = builtins.readFile ./scripts/iitk-net;
   };
+in
+{
+  home.packages = [ iitk-net ];
 
   systemd.user.services.iitk-net = {
     Unit = {
@@ -14,7 +25,7 @@
 
     Service = {
       Type = "simple";
-      ExecStart = "%h/.local/bin/iitk-net";
+      ExecStart = "${iitk-net}/bin/iitk-net";
       Restart = "always";
       RestartSec = 5;
     };

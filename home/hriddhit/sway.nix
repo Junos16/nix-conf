@@ -1,11 +1,24 @@
 { lib, pkgs, ... }:
 
+let
+  sway-pip-cycle = pkgs.writeShellApplication {
+    name = "sway-pip-cycle";
+    runtimeInputs = with pkgs; [
+      coreutils
+      jq
+      sway
+    ];
+    text = builtins.readFile ./scripts/sway-pip-cycle;
+  };
+in
 {
-  home.packages = with pkgs; [
+  home.packages = (with pkgs; [
     grim
     pavucontrol
     slurp
     wl-clipboard
+  ]) ++ [
+    sway-pip-cycle
   ];
 
   programs.foot.enable = true;
@@ -98,6 +111,7 @@
         "--locked XF86AudioMute" = "exec ${pkgs.wireplumber}/bin/wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
 
         "Mod4+Ctrl+l" = "exec swaylock -f";
+        "Mod4+p" = "exec ${sway-pip-cycle}/bin/sway-pip-cycle";
         "Mod4+q" = "kill";
 
         "Mod4+h" = "focus left";
@@ -137,6 +151,23 @@
       window = {
         titlebar = false;
         border = 2;
+
+        commands = [
+          {
+            criteria = {
+              title = "(?i)^Picture[- ]in[- ]Picture$";
+            };
+            command = "floating enable, sticky enable, mark --add pip, exec ${sway-pip-cycle}/bin/sway-pip-cycle --initial";
+          }
+
+          {
+            criteria = {
+              app_id = "^zen(-.*)?$";
+              title = "^(Save File|Enter name of file to save to.*)$";
+            };
+            command = "floating enable";
+          }
+        ];
       };
 
       startup = [
