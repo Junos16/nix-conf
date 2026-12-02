@@ -1,4 +1,4 @@
-{ pkgs, pkgsUnstable, aiPkgs, antigravityPkgs ... }:
+{ pkgs, pkgsUnstable, aiPkgs, antigravityPkgs, ... }:
 
 {
   imports = [
