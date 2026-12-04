@@ -4,7 +4,7 @@
   fullName = "Hriddhit Datta";
 
   git = {
-    name = "Hriddhit Datta";
+    name = "Junos16";
     email = "hriddhitdatta2002@gmail.com";
   };
 }
