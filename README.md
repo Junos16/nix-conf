@@ -16,7 +16,8 @@ hosts/<name>/
 modules/
   nixos/default.nix    base system for every NixOS host
   nixos/desktop.nix    compositor + audio
-  home/default.nix     portable home (servers, macOS): CLI, git
+  home/default.nix     portable home (servers, macOS): CLI, git, tmux
+  home/tmux.nix        tmux; my.tmux.server = true adds a systemd tmux server
   home/theme.nix       shared palette + font (my.theme), read by themed apps
   home/ghostty.nix     terminal (Linux desktop now, macOS later)
   home/desktop/        Linux graphical session: WM, bar, apps

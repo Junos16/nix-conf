@@ -9,6 +9,7 @@ in
   imports = [
     ./git.nix
     ./theme.nix
+    ./tmux.nix
   ];
 
   home.username = user.name;
@@ -18,7 +19,6 @@ in
 
   home.packages =
     (with pkgs; [
-      tmux
       fastfetch
       fzf
       ripgrep

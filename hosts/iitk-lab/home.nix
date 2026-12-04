@@ -20,6 +20,9 @@ in
     ../../modules/home/desktop
   ];
 
+  # Lab PC lingers and is reached over SSH: keep a tmux server running.
+  my.tmux.server = true;
+
   # IITK Fortinet captive-portal keepalive.
   home.packages = [ iitk-net ];
 
