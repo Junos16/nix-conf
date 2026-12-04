@@ -15,6 +15,7 @@ in
     ./bar.nix
     ./launcher.nix
     ./notifications.nix
+    ./lock.nix
   ];
 
   home.packages =

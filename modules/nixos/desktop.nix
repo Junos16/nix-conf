@@ -30,6 +30,7 @@
   environment.systemPackages = [ pkgs.xwayland-satellite ]; # X11 apps under niri
 
   programs.dconf.enable = true; # GTK settings (dark mode)
+  security.pam.services.swaylock = { }; # lets swaylock check the password
   security.polkit.enable = true;
   security.rtkit.enable = true;
 
