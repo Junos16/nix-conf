@@ -19,6 +19,7 @@ in
       mpv
       krita
       rnote
+      texliveSmall
 
       spotify
       discord
