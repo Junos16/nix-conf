@@ -12,6 +12,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nixvim = {
+      url = "github:nix-community/nixvim/nixos-26.05";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
       inputs.home-manager.follows = "home-manager";
@@ -22,11 +27,36 @@
     inputs:
     let
       mylib = import ./lib { inherit inputs; };
+      forSystems = inputs.nixpkgs.lib.genAttrs [
+        "x86_64-linux"
+        "aarch64-darwin"
+      ];
     in
     {
       # Each host lives in hosts/<name>/ (default.nix + home.nix).
       nixosConfigurations = {
         iitk-lab = mylib.mkNixos { hostname = "iitk-lab"; };
       };
+
+      # My editor anywhere Nix runs: nix run github:Junos16/nix-conf#nvim
+      packages = forSystems (system: {
+        nvim = mylib.mkNvim system;
+      });
+
+      # Tools for editing this repo: nix develop
+      devShells = forSystems (
+        system:
+        let
+          pkgs = inputs.nixpkgs.legacyPackages.${system};
+        in
+        {
+          default = pkgs.mkShell {
+            packages = [
+              pkgs.nixd
+              pkgs.nixfmt
+            ];
+          };
+        }
+      );
     };
 }

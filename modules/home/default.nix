@@ -10,6 +10,7 @@ in
     ./git.nix
     ./theme.nix
     ./tmux.nix
+    ./nvim.nix
   ];
 
   home.username = user.name;

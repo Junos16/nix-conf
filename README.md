@@ -18,6 +18,8 @@ modules/
   nixos/desktop.nix    compositor + audio
   home/default.nix     portable home (servers, macOS): CLI, git, tmux
   home/tmux.nix        tmux; my.tmux.server = true adds a systemd tmux server
+  home/nvim.nix        Neovim via nixvim (config lives in modules/nixvim)
+  nixvim/              the Neovim config; also built as packages.<system>.nvim
   home/theme.nix       shared palette + font (my.theme), read by themed apps
   home/ghostty.nix     terminal (Linux desktop now, macOS later)
   home/desktop/        Linux graphical session: WM, bar, apps
@@ -41,4 +43,12 @@ GUI-specific goes there, so it can be reused on a server or under nix-darwin.
 ```
 sudo nixos-rebuild switch --flake .#iitk-lab
 nix flake update            # bump inputs
+nix run .#nvim              # my Neovim, on any machine with Nix
+nix develop                 # nixd + nixfmt for editing this repo
 ```
+
+## Language tooling
+
+Language servers, formatters and toolchains are not installed globally.
+Each project brings its own through a dev shell (`nix develop`, or direnv),
+and Neovim starts whichever known language servers it finds on `PATH`.

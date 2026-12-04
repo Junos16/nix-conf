@@ -9,6 +9,13 @@ in
 {
   inherit user;
 
+  # Standalone Neovim built from modules/nixvim (same config as on hosts).
+  mkNvim =
+    system:
+    inputs.nixvim.legacyPackages.${system}.makeNixvimWithModule {
+      module = ../modules/nixvim;
+    };
+
   # A NixOS host is hosts/<hostname>/default.nix (system) plus
   # hosts/<hostname>/home.nix (home-manager for `user`).
   mkNixos =
