@@ -1,4 +1,4 @@
-# Linux graphical session (niri + DankMaterialShell): apps that need a display.
+# Linux graphical session on niri: apps that need a display.
 { inputs, pkgs, ... }:
 
 let
@@ -36,6 +36,9 @@ in
     ++ [
       inputs.antigravity.packages.${system}.antigravity
     ];
+
+  # Password prompts for apps that need admin rights.
+  services.polkit-gnome.enable = true;
 
   programs.zathura.enable = true;
   programs.firefox.enable = true;

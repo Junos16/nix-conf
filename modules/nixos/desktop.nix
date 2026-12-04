@@ -1,34 +1,35 @@
-# Graphical session: niri + DankMaterialShell, the DMS greeter, and audio.
-{ config, pkgs, user, ... }:
+# Graphical session: niri, a text login screen, and audio. Everything the user
+# sees inside the session (bar, launcher, lock, theme) is home-manager's job.
+{ lib, pkgs, ... }:
 
 {
   programs.niri.enable = true;
 
-  # Bar, launcher, notifications, lock screen, idle, OSD, polkit agent,
-  # wallpaper and wallpaper-based theming (matugen).
-  programs.dms-shell = {
+  # Login: tuigreet on the console. Keyboard only; Enter starts niri.
+  services.greetd = {
     enable = true;
-    systemd.enable = true;
+    settings.default_session = {
+      user = "greeter";
+      command = lib.concatStringsSep " " [
+        (lib.getExe pkgs.tuigreet)
+        "--time"
+        "--remember"
+        "--asterisks"
+        "--cmd niri-session"
+        "--theme 'border=blue;title=blue;prompt=blue;input=white;time=darkgray;action=darkgray;button=blue'"
+      ];
+    };
   };
 
-  # Login screen in the same style: copies the user's DMS settings,
-  # wallpaper and colours.
-  services.displayManager.dms-greeter = {
-    enable = true;
-    compositor.name = "niri";
-    configHome = config.users.users.${user.name}.home;
+  # Keep boot and service messages from drawing over the greeter.
+  systemd.services.greetd.serviceConfig = {
+    Type = "idle";
+    StandardError = "journal";
   };
 
-  environment.systemPackages = with pkgs; [
-    xwayland-satellite # X11 apps under niri
-    adw-gtk3 # GTK theme DMS recolours
-  ];
+  environment.systemPackages = [ pkgs.xwayland-satellite ]; # X11 apps under niri
 
-  fonts.packages = with pkgs; [
-    inter
-    material-symbols
-  ];
-
+  programs.dconf.enable = true; # GTK settings (dark mode)
   security.polkit.enable = true;
   security.rtkit.enable = true;
 

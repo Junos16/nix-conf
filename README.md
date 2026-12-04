@@ -15,7 +15,7 @@ hosts/<name>/
   hardware-configuration.nix
 modules/
   nixos/default.nix    base system for every NixOS host
-  nixos/desktop.nix    niri, DankMaterialShell, DMS greeter, audio
+  nixos/desktop.nix    niri, tuigreet login, audio
   home/default.nix     portable home (servers, macOS): CLI, git, tmux
   home/tmux.nix        tmux; my.tmux.server = true adds a systemd tmux server
   home/nvim.nix        Neovim via nixvim (config lives in modules/nixvim)
@@ -53,10 +53,3 @@ Language servers, formatters and toolchains are not installed globally.
 Each project brings its own through a dev shell (`nix develop`, or direnv),
 and Neovim starts whichever known language servers it finds on `PATH`.
 
-## Desktop theming
-
-niri + DankMaterialShell. Pick a wallpaper in DMS (Settings -> Wallpaper);
-DMS runs matugen and every themed program follows it: DMS itself, the lock
-screen and greeter, niri borders, GTK (Settings -> Theme -> Apply GTK colors,
-once), Ghostty, tmux and Neovim (templates in modules/home/desktop/matugen/).
-Wallpapers live outside this repo, e.g. in ~/Pictures/Wallpapers.

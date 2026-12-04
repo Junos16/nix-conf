@@ -1,6 +1,4 @@
-# niri: scrollable-tiling compositor. DankMaterialShell (enabled system-wide)
-# draws the bar, launcher, lock screen and wallpaper, and writes niri/dms/*.kdl
-# so borders and gaps follow the wallpaper colours.
+# niri: scrollable-tiling compositor, configured entirely from here.
 { config, lib, ... }:
 
 let
@@ -72,11 +70,6 @@ in
         }
     }
 
-    // Written by DMS on every wallpaper / theme change; they override the
-    // fallback values above.
-    include optional=true "dms/colors.kdl"
-    include optional=true "dms/layout.kdl"
-
     prefer-no-csd
     screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
     hotkey-overlay { skip-at-startup; }
@@ -107,12 +100,6 @@ in
     window-rule {
         match app-id="^zen" title="^(Save File|Enter name of file to save to.*)$"
         open-floating true
-    }
-
-    // Blurred wallpaper behind the overview.
-    layer-rule {
-        match namespace="^dms:blurwallpaper$"
-        place-within-backdrop true
     }
 
     binds {
