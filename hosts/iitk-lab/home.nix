@@ -15,6 +15,12 @@ let
   };
 in
 {
+  imports = [
+    ../../modules/home
+    ../../modules/home/desktop
+  ];
+
+  # IITK Fortinet captive-portal keepalive.
   home.packages = [ iitk-net ];
 
   systemd.user.services.iitk-net = {
@@ -34,4 +40,6 @@ in
       WantedBy = [ "default.target" ];
     };
   };
+
+  home.stateVersion = "26.05";
 }

@@ -1,0 +1,46 @@
+{ inputs }:
+
+let
+  inherit (inputs) nixpkgs nixpkgs-unstable home-manager;
+
+  # Who I am: shared by every host, NixOS or not.
+  user = import ../users/hriddhit.nix;
+in
+{
+  inherit user;
+
+  # A NixOS host is hosts/<hostname>/default.nix (system) plus
+  # hosts/<hostname>/home.nix (home-manager for `user`).
+  mkNixos =
+    {
+      hostname,
+      system ? "x86_64-linux",
+    }:
+    let
+      # Passed to every NixOS and home-manager module.
+      args = {
+        inherit inputs user hostname;
+        pkgsUnstable = import nixpkgs-unstable {
+          inherit system;
+          config.allowUnfree = true;
+        };
+      };
+    in
+    nixpkgs.lib.nixosSystem {
+      inherit system;
+      specialArgs = args;
+      modules = [
+        ../hosts/${hostname}
+        home-manager.nixosModules.home-manager
+        {
+          networking.hostName = hostname;
+
+          home-manager = {
+            useGlobalPkgs = true;
+            extraSpecialArgs = args;
+            users.${user.name} = import ../hosts/${hostname}/home.nix;
+          };
+        }
+      ];
+    };
+}

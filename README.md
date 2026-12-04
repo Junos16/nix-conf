@@ -1,0 +1,41 @@
+# nix-conf
+
+NixOS + home-manager configuration, written so a new machine only needs a
+host folder and one line in `flake.nix`.
+
+## Layout
+
+```
+flake.nix              inputs, and one mkNixos call per host
+lib/                   mkNixos: wires a host + home-manager together
+users/hriddhit.nix     name, git identity (shared by all hosts)
+hosts/<name>/
+  default.nix          system: imports modules, boot, keyboard, host quirks
+  home.nix             home-manager: imports home modules, host-only services
+  hardware-configuration.nix
+modules/
+  nixos/default.nix    base system for every NixOS host
+  nixos/desktop.nix    compositor + audio
+  home/default.nix     portable home (servers, macOS): CLI, git, tmux
+  home/desktop/        Linux graphical session: terminal, WM, bar, apps
+  home/desktop/scripts helper scripts packaged with writeShellApplication
+```
+
+`modules/home/default.nix` must stay portable: nothing Linux- or
+GUI-specific goes there, so it can be reused on a server or under nix-darwin.
+
+## Adding a host
+
+1. `mkdir hosts/<name>` and copy in `nixos-generate-config`'s
+   `hardware-configuration.nix`.
+2. Write `hosts/<name>/default.nix` and `home.nix`, importing whichever
+   modules the machine needs (see `hosts/iitk-lab/`).
+3. Add `<name> = mylib.mkNixos { hostname = "<name>"; };` to `flake.nix`.
+4. `sudo nixos-rebuild switch --flake .#<name>`
+
+## Everyday use
+
+```
+sudo nixos-rebuild switch --flake .#iitk-lab
+nix flake update            # bump inputs
+```
