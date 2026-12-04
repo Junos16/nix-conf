@@ -1,4 +1,4 @@
-# Linux graphical session (Wayland): apps that need a display.
+# Linux graphical session (niri + DankMaterialShell): apps that need a display.
 { inputs, pkgs, ... }:
 
 let
@@ -9,11 +9,13 @@ in
   imports = [
     inputs.zen-browser.homeModules.twilight
     ../ghostty.nix
-    ./sway.nix
+    ./niri.nix
   ];
 
   home.packages =
     (with pkgs; [
+      wl-clipboard
+
       qpdfview
       imv
       mpv

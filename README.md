@@ -15,7 +15,7 @@ hosts/<name>/
   hardware-configuration.nix
 modules/
   nixos/default.nix    base system for every NixOS host
-  nixos/desktop.nix    compositor + audio
+  nixos/desktop.nix    niri, DankMaterialShell, DMS greeter, audio
   home/default.nix     portable home (servers, macOS): CLI, git, tmux
   home/tmux.nix        tmux; my.tmux.server = true adds a systemd tmux server
   home/nvim.nix        Neovim via nixvim (config lives in modules/nixvim)
@@ -23,8 +23,7 @@ modules/
   nixvim/              the Neovim config; also built as packages.<system>.nvim
   home/theme.nix       shared palette + font (my.theme), read by themed apps
   home/ghostty.nix     terminal (Linux desktop now, macOS later)
-  home/desktop/        Linux graphical session: WM, bar, apps
-  home/desktop/scripts helper scripts packaged with writeShellApplication
+  home/desktop/        Linux graphical session: niri config, apps
 ```
 
 `modules/home/default.nix` must stay portable: nothing Linux- or
