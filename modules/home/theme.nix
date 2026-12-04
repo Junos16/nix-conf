@@ -1,6 +1,7 @@
-# Palette and font for themed programs. On the desktop, colours follow the
-# wallpaper at runtime (DMS -> matugen, see desktop/matugen.nix); this static
-# tokyonight palette is the fallback everywhere else (servers, macOS).
+# Palette and fonts for themed programs. On the desktop, colours follow the
+# wallpaper (matugen, see desktop/matugen.nix); this static tokyonight palette
+# is the fallback everywhere else (servers, macOS), and its red/green/yellow/
+# blue/magenta/cyan are the hues matugen harmonizes towards the wallpaper.
 { lib, pkgs, ... }:
 
 let
@@ -11,7 +12,7 @@ in
     dynamic = mkOption {
       type = types.bool;
       default = false;
-      description = "Take colours from the wallpaper at runtime (DMS/matugen).";
+      description = "Take colours from the wallpaper (set by desktop/matugen.nix).";
     };
 
     name = mkOption {
@@ -54,6 +55,18 @@ in
         type = types.package;
         default = pkgs.nerd-fonts.jetbrains-mono;
         defaultText = lib.literalExpression "pkgs.nerd-fonts.jetbrains-mono";
+      };
+
+      # Bar, launcher, notifications, lock screen
+      ui = mkOption {
+        type = types.str;
+        default = "Iosevka Nerd Font";
+      };
+
+      uiPackage = mkOption {
+        type = types.package;
+        default = pkgs.nerd-fonts.iosevka;
+        defaultText = lib.literalExpression "pkgs.nerd-fonts.iosevka";
       };
     };
   };

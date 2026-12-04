@@ -1,5 +1,5 @@
 # Linux graphical session on niri: apps that need a display.
-{ inputs, pkgs, ... }:
+{ config, inputs, pkgs, ... }:
 
 let
   system = pkgs.stdenv.hostPlatform.system;
@@ -11,10 +11,12 @@ in
     ../ghostty.nix
     ./niri.nix
     ./matugen.nix
+    ./gtk.nix
   ];
 
   home.packages =
-    (with pkgs; [
+    [ config.my.theme.font.uiPackage ]
+    ++ (with pkgs; [
       wl-clipboard
 
       qpdfview

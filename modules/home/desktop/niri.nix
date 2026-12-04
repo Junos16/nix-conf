@@ -27,6 +27,18 @@ in
     };
   };
 
+  config.my.matugen.templates.niri = {
+    target = "${config.xdg.configHome}/niri/colors.kdl";
+    template = ''
+      layout {
+          focus-ring {
+              active-color "{{colors.primary.default.hex}}"
+              inactive-color "{{colors.outline_variant.default.hex}}"
+          }
+      }
+    '';
+  };
+
   config.xdg.configFile."niri/config.kdl".text = ''
     // Managed by home-manager: modules/home/desktop/niri.nix
 
@@ -70,6 +82,14 @@ in
         }
     }
 
+    // Focus ring colours from the wallpaper (template below).
+    include optional=true "colors.kdl"
+
+    cursor {
+        xcursor-theme "${config.home.pointerCursor.name}"
+        xcursor-size ${toString config.home.pointerCursor.size}
+    }
+
     prefer-no-csd
     screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
     hotkey-overlay { skip-at-startup; }
@@ -100,6 +120,12 @@ in
     window-rule {
         match app-id="^zen" title="^(Save File|Enter name of file to save to.*)$"
         open-floating true
+    }
+
+    // Show the wallpaper behind the overview.
+    layer-rule {
+        match namespace="^wallpaper$"
+        place-within-backdrop true
     }
 
     binds {

@@ -182,9 +182,8 @@
       builtins.genList (i: i + 1) 9
     );
 
-  # Follow the desktop's wallpaper colours. DMS runs matugen on every
-  # wallpaper change, which writes a base16 palette (desktop/matugen.nix);
-  # it is applied on start and live when it changes. Without that file
+  # Follow the desktop's wallpaper colours: matugen writes a base16 palette
+  # (desktop/matugen.nix); it is applied on start and live when it changes. Without that file
   # (servers, macOS) tokyonight stays.
   extraPlugins = [ pkgs.vimPlugins.mini-nvim ];
   extraConfigLua = ''

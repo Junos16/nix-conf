@@ -24,8 +24,8 @@ in
     };
 
     settings = {
-      # dankcolors is written by DMS from the current wallpaper.
-      theme = if theme.dynamic then "dankcolors" else theme.name;
+      # "matugen" is generated from the wallpaper (desktop/matugen.nix).
+      theme = if theme.dynamic then "matugen" else theme.name;
       app-notifications = "no-config-reload";
 
       font-family = theme.font.mono;

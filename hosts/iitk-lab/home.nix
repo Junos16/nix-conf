@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 let
   iitk-net = pkgs.writeShellApplication {
@@ -19,6 +19,8 @@ in
     ../../modules/home
     ../../modules/home/desktop
   ];
+
+  my.wallpaper = "${config.home.homeDirectory}/Pictures/Wallpapers/mima2.jpg";
 
   # Lab PC lingers and is reached over SSH: keep a tmux server running.
   my.tmux.server = true;
