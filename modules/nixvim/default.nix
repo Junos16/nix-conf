@@ -4,5 +4,6 @@
   imports = [
     ./options.nix
     ./ui.nix
+    ./coding.nix
   ];
 }
