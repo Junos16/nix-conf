@@ -21,9 +21,9 @@ modules/
   home/nvim.nix        Neovim via nixvim (config lives in modules/nixvim)
   home/shell.nix       zsh (stock oh-my-zsh + vi-mode), fzf, direnv
   nixvim/              the Neovim config; also built as packages.<system>.nvim
-  home/theme.nix       shared palette + font (my.theme), read by themed apps
+  home/theme.nix       fallback palette + font (my.theme); desktop colours follow the wallpaper
   home/ghostty.nix     terminal (Linux desktop now, macOS later)
-  home/desktop/        Linux graphical session: niri config, apps
+  home/desktop/        Linux graphical session: niri config, apps, matugen templates
 ```
 
 `modules/home/default.nix` must stay portable: nothing Linux- or
@@ -52,3 +52,11 @@ nix develop                 # nixd + nixfmt for editing this repo
 Language servers, formatters and toolchains are not installed globally.
 Each project brings its own through a dev shell (`nix develop`, or direnv),
 and Neovim starts whichever known language servers it finds on `PATH`.
+
+## Desktop theming
+
+niri + DankMaterialShell. Pick a wallpaper in DMS (Settings -> Wallpaper);
+DMS runs matugen and every themed program follows it: DMS itself, the lock
+screen and greeter, niri borders, GTK (Settings -> Theme -> Apply GTK colors,
+once), Ghostty, tmux and Neovim (templates in modules/home/desktop/matugen/).
+Wallpapers live outside this repo, e.g. in ~/Pictures/Wallpapers.

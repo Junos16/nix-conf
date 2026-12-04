@@ -1,4 +1,6 @@
 # Look, navigation and git.
+{ pkgs, ... }:
+
 {
   colorschemes.tokyonight = {
     enable = true;
@@ -20,7 +22,7 @@
       enable = true;
       settings = {
         options = {
-          theme = "tokyonight";
+          theme = "auto";
           globalstatus = true;
           component_separators = {
             left = "│";
@@ -179,6 +181,51 @@
     ++ map (i: cmd "<leader>${toString i}" "BufferLineGoToBuffer ${toString i}" "Go to buffer ${toString i}") (
       builtins.genList (i: i + 1) 9
     );
+
+  # Follow the desktop's wallpaper colours. DMS runs matugen on every
+  # wallpaper change, which writes a base16 palette (desktop/matugen.nix);
+  # it is applied on start and live when it changes. Without that file
+  # (servers, macOS) tokyonight stays.
+  extraPlugins = [ pkgs.vimPlugins.mini-nvim ];
+  extraConfigLua = ''
+    local palette_dir = (vim.env.XDG_CACHE_HOME or (vim.env.HOME .. "/.cache")) .. "/matugen"
+    local palette_file = palette_dir .. "/nvim-palette.lua"
+
+    -- Glass: drop backgrounds so the terminal's translucency shows through.
+    local function clear_bg()
+      for _, name in ipairs({
+        "Normal", "NormalNC", "NormalFloat", "FloatBorder", "SignColumn",
+        "LineNr", "CursorLineNr", "FoldColumn", "EndOfBuffer",
+        "StatusLine", "StatusLineNC", "TabLineFill", "WinBar", "WinBarNC",
+      }) do
+        local hl = vim.api.nvim_get_hl(0, { name = name, link = false })
+        hl.bg, hl.ctermbg = nil, nil
+        vim.api.nvim_set_hl(0, name, hl)
+      end
+    end
+
+    local function apply_palette()
+      local ok, palette = pcall(dofile, palette_file)
+      if not ok or type(palette) ~= "table" then
+        return
+      end
+      require("mini.base16").setup({ palette = palette })
+      vim.g.colors_name = "matugen"
+      clear_bg()
+      vim.api.nvim_exec_autocmds("ColorScheme", { modeline = false })
+    end
+
+    apply_palette()
+
+    if vim.fn.isdirectory(palette_dir) == 1 then
+      local watcher = vim.uv.new_fs_event()
+      watcher:start(palette_dir, {}, vim.schedule_wrap(function(_, filename)
+        if filename == "nvim-palette.lua" then
+          apply_palette()
+        end
+      end))
+    end
+  '';
 
   # Keep the tab line and winbar transparent like the rest of the UI.
   autoCmd = [

@@ -10,6 +10,7 @@ in
     inputs.zen-browser.homeModules.twilight
     ../ghostty.nix
     ./niri.nix
+    ./matugen.nix
   ];
 
   home.packages =

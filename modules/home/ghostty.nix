@@ -24,7 +24,9 @@ in
     };
 
     settings = {
-      theme = theme.name;
+      # dankcolors is written by DMS from the current wallpaper.
+      theme = if theme.dynamic then "dankcolors" else theme.name;
+      app-notifications = "no-config-reload";
 
       font-family = theme.font.mono;
       font-size = 10;
@@ -32,8 +34,9 @@ in
       window-decoration = false;
       window-padding-x = 10;
       window-padding-y = 8;
-      # sway has no blur, so stay mostly opaque for readability.
-      background-opacity = 0.92;
+      # Glass: niri blurs what's behind (see desktop/niri.nix).
+      background-opacity = 0.8;
+      background-blur = true;
 
       cursor-style = "block";
       cursor-style-blink = true;

@@ -1,6 +1,6 @@
-# One palette and font for every themed program (terminal, tmux, bar, ...).
-# Programs read config.my.theme instead of hardcoding colours, so swapping the
-# scheme (or generating it from a wallpaper later) happens in one place.
+# Palette and font for themed programs. On the desktop, colours follow the
+# wallpaper at runtime (DMS -> matugen, see desktop/matugen.nix); this static
+# tokyonight palette is the fallback everywhere else (servers, macOS).
 { lib, pkgs, ... }:
 
 let
@@ -8,6 +8,12 @@ let
 in
 {
   options.my.theme = {
+    dynamic = mkOption {
+      type = types.bool;
+      default = false;
+      description = "Take colours from the wallpaper at runtime (DMS/matugen).";
+    };
+
     name = mkOption {
       type = types.str;
       default = "tokyonight-night";
