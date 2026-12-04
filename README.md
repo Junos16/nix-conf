@@ -19,6 +19,7 @@ modules/
   home/default.nix     portable home (servers, macOS): CLI, git, tmux
   home/tmux.nix        tmux; my.tmux.server = true adds a systemd tmux server
   home/nvim.nix        Neovim via nixvim (config lives in modules/nixvim)
+  home/shell.nix       zsh (stock oh-my-zsh + vi-mode), fzf, direnv
   nixvim/              the Neovim config; also built as packages.<system>.nvim
   home/theme.nix       shared palette + font (my.theme), read by themed apps
   home/ghostty.nix     terminal (Linux desktop now, macOS later)

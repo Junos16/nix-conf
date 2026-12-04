@@ -11,6 +11,7 @@ in
     ./theme.nix
     ./tmux.nix
     ./nvim.nix
+    ./shell.nix
   ];
 
   home.username = user.name;

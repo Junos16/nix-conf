@@ -29,6 +29,7 @@
   # Set a password with `passwd` after the first boot.
   users.users.${user.name} = {
     isNormalUser = true;
+    shell = pkgs.zsh;
     description = user.fullName;
     extraGroups = [
       "networkmanager"
@@ -44,6 +45,10 @@
     python3
     pciutils
   ];
+
+  # Login shell; the per-user config comes from home-manager.
+  programs.zsh.enable = true;
+  environment.pathsToLink = [ "/share/zsh" ]; # completions for user packages
 
   services.openssh.enable = true;
 }
