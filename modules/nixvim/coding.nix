@@ -28,6 +28,9 @@
     vim.lsp.config("pyright", {
       settings = { python = { analysis = { typeCheckingMode = "basic" } } },
     })
+    vim.lsp.config("rust_analyzer", {
+      settings = { ["rust-analyzer"] = { check = { command = "clippy" } } },
+    })
     vim.lsp.config("clangd", {
       cmd = { "clangd", "--background-index", "--clang-tidy" },
     })
@@ -65,6 +68,22 @@
         vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
         vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
         vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, opts)
+        vim.keymap.set("n", "<leader>cl", vim.lsp.codelens.run, opts)
+
+        local client = vim.lsp.get_client_by_id(ev.data.client_id)
+        if client and client:supports_method("textDocument/codeLens") then
+          if vim.lsp.codelens.enable then
+            vim.lsp.codelens.enable(true, { bufnr = ev.buf })
+          else
+            vim.lsp.codelens.refresh({ bufnr = ev.buf })
+            vim.api.nvim_create_autocmd({ "BufEnter", "InsertLeave" }, {
+              buffer = ev.buf,
+              callback = function()
+                vim.lsp.codelens.refresh({ bufnr = ev.buf })
+              end,
+            })
+          end
+        end
       end,
     })
   '';

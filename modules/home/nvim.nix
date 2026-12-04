@@ -8,6 +8,8 @@
   programs.nixvim = {
     enable = true;
     defaultEditor = true;
+    # Use the system's nixpkgs on purpose (flake input follows ours).
+    nixpkgs.source = inputs.nixpkgs;
     imports = [ ../nixvim ];
   };
 }
