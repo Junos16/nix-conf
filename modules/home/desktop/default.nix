@@ -12,6 +12,9 @@ in
     ./niri.nix
     ./matugen.nix
     ./gtk.nix
+    ./bar.nix
+    ./launcher.nix
+    ./notifications.nix
   ];
 
   home.packages =

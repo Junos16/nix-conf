@@ -23,7 +23,8 @@ modules/
   nixvim/              the Neovim config; also built as packages.<system>.nvim
   home/theme.nix       fallback palette + fonts (my.theme)
   home/ghostty.nix     terminal (Linux desktop now, macOS later)
-  home/desktop/        Linux graphical session: niri, wallpaper + matugen theming, apps
+  home/desktop/        Linux graphical session: niri, waybar, fuzzel, mako,
+                       wallpaper + matugen theming, apps
 ```
 
 `modules/home/default.nix` must stay portable: nothing Linux- or

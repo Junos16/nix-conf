@@ -1,10 +1,17 @@
 # niri: scrollable-tiling compositor, configured entirely from here.
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   cfg = config.my.niri;
 
-  dms = args: ''spawn "dms" "ipc" "call" ${lib.concatMapStringsSep " " (a: ''"${a}"'') args};'';
+  # spawn with absolute paths, so binds work whatever niri's PATH is
+  spawn = args: ''spawn ${lib.concatMapStringsSep " " (a: ''"${a}"'') args};'';
+  exe = lib.getExe;
+  wpctl = "${pkgs.wireplumber}/bin/wpctl";
+  playerctl = exe pkgs.playerctl;
+  brightnessctl = exe pkgs.brightnessctl;
+  makoctl = "${pkgs.mako}/bin/makoctl";
+  term = exe pkgs.ghostty;
 
   workspaceBinds = lib.concatMapStrings (
     i:
@@ -122,6 +129,15 @@ in
         open-floating true
     }
 
+    // Glass behind the launcher and notifications.
+    layer-rule {
+        match namespace="^(launcher|notifications)$"
+        geometry-corner-radius 10
+        background-effect {
+            blur true
+        }
+    }
+
     // Show the wallpaper behind the overview.
     layer-rule {
         match namespace="^wallpaper$"
@@ -131,11 +147,13 @@ in
     binds {
         Mod+Shift+Slash { show-hotkey-overlay; }
 
-        Mod+Return hotkey-overlay-title="Terminal" { spawn "ghostty"; }
-        Mod+D hotkey-overlay-title="Launcher" { ${dms [ "spotlight" "toggle" ]} }
-        Mod+N hotkey-overlay-title="Notifications" { ${dms [ "notifications" "toggle" ]} }
-        Mod+X hotkey-overlay-title="Power menu" { ${dms [ "powermenu" "toggle" ]} }
-        Mod+Ctrl+L hotkey-overlay-title="Lock" { ${dms [ "lock" "lock" ]} }
+        Mod+Return hotkey-overlay-title="Terminal" { ${spawn [ term ]} }
+        Mod+D hotkey-overlay-title="Launcher" { ${spawn [ (exe pkgs.fuzzel) ]} }
+        Mod+X hotkey-overlay-title="Power menu" { ${spawn [ "${config.home.profileDirectory}/bin/powermenu" ]} }
+        Mod+Ctrl+L hotkey-overlay-title="Lock" { ${spawn [ "${pkgs.systemd}/bin/loginctl" "lock-session" ]} }
+        Mod+A hotkey-overlay-title="Audio mixer" { ${spawn [ term "-e" (exe pkgs.pulsemixer) ]} }
+        Mod+N hotkey-overlay-title="Dismiss notification" { ${spawn [ makoctl "dismiss" ]} }
+        Mod+Shift+N hotkey-overlay-title="Restore notification" { ${spawn [ makoctl "restore" ]} }
 
         Mod+Q repeat=false { close-window; }
         Mod+Shift+E { quit; }
@@ -169,15 +187,15 @@ in
         Shift+Print { screenshot-screen; }
         Mod+S { screenshot-screen; }
 
-        XF86AudioRaiseVolume allow-when-locked=true { ${dms [ "audio" "increment" "5" ]} }
-        XF86AudioLowerVolume allow-when-locked=true { ${dms [ "audio" "decrement" "5" ]} }
-        XF86AudioMute allow-when-locked=true { ${dms [ "audio" "mute" ]} }
-        XF86AudioMicMute allow-when-locked=true { ${dms [ "audio" "micmute" ]} }
-        XF86AudioPlay allow-when-locked=true { ${dms [ "mpris" "playPause" ]} }
-        XF86AudioNext allow-when-locked=true { ${dms [ "mpris" "next" ]} }
-        XF86AudioPrev allow-when-locked=true { ${dms [ "mpris" "previous" ]} }
-        XF86MonBrightnessUp allow-when-locked=true { ${dms [ "brightness" "increment" "5" "" ]} }
-        XF86MonBrightnessDown allow-when-locked=true { ${dms [ "brightness" "decrement" "5" "" ]} }
+        XF86AudioRaiseVolume allow-when-locked=true { ${spawn [ wpctl "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "5%+" ]} }
+        XF86AudioLowerVolume allow-when-locked=true { ${spawn [ wpctl "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-" ]} }
+        XF86AudioMute allow-when-locked=true { ${spawn [ wpctl "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle" ]} }
+        XF86AudioMicMute allow-when-locked=true { ${spawn [ wpctl "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle" ]} }
+        XF86AudioPlay allow-when-locked=true { ${spawn [ playerctl "play-pause" ]} }
+        XF86AudioNext allow-when-locked=true { ${spawn [ playerctl "next" ]} }
+        XF86AudioPrev allow-when-locked=true { ${spawn [ playerctl "previous" ]} }
+        XF86MonBrightnessUp allow-when-locked=true { ${spawn [ brightnessctl "set" "5%+" ]} }
+        XF86MonBrightnessDown allow-when-locked=true { ${spawn [ brightnessctl "set" "5%-" ]} }
 
         Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
     }
