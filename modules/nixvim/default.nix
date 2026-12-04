@@ -5,5 +5,6 @@
     ./options.nix
     ./ui.nix
     ./coding.nix
+    ./writing.nix
   ];
 }
