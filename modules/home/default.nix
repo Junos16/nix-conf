@@ -8,6 +8,7 @@ in
 {
   imports = [
     ./git.nix
+    ./theme.nix
   ];
 
   home.username = user.name;

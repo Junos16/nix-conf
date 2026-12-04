@@ -16,8 +16,10 @@ hosts/<name>/
 modules/
   nixos/default.nix    base system for every NixOS host
   nixos/desktop.nix    compositor + audio
-  home/default.nix     portable home (servers, macOS): CLI, git, tmux
-  home/desktop/        Linux graphical session: terminal, WM, bar, apps
+  home/default.nix     portable home (servers, macOS): CLI, git
+  home/theme.nix       shared palette + font (my.theme), read by themed apps
+  home/ghostty.nix     terminal (Linux desktop now, macOS later)
+  home/desktop/        Linux graphical session: WM, bar, apps
   home/desktop/scripts helper scripts packaged with writeShellApplication
 ```
 

@@ -8,6 +8,7 @@ in
 {
   imports = [
     inputs.zen-browser.homeModules.twilight
+    ../ghostty.nix
     ./sway.nix
   ];
 

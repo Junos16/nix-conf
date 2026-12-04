@@ -21,7 +21,6 @@ in
     sway-pip-cycle
   ];
 
-  programs.foot.enable = true;
   programs.fuzzel.enable = true;
   programs.swaylock.enable = true;
 
@@ -94,11 +93,11 @@ in
 
     config = {
       modifier = "Mod4";
-      terminal = "foot";
+      terminal = "ghostty";
       menu = "fuzzel";
 
       keybindings = lib.mkForce {
-        "Mod4+Return" = "exec foot";
+        "Mod4+Return" = "exec ghostty";
         "Mod4+d" = "exec fuzzel";
 
         "Print" = ''exec grim -g "$(slurp)" - | wl-copy'';
