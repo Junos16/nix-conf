@@ -1,31 +1,12 @@
 # Graphical session: niri, a text login screen, and audio. Everything the user
 # sees inside the session (bar, launcher, lock, theme) is home-manager's job.
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   programs.niri.enable = true;
 
-  # Login: tuigreet on the console. Keyboard only; Enter starts niri.
-  services.greetd = {
-    enable = true;
-    settings.default_session = {
-      user = "greeter";
-      command = lib.concatStringsSep " " [
-        (lib.getExe pkgs.tuigreet)
-        "--time"
-        "--remember"
-        "--asterisks"
-        "--cmd niri-session"
-        "--theme 'border=blue;title=blue;prompt=blue;input=white;time=darkgray;action=darkgray;button=blue'"
-      ];
-    };
-  };
-
-  # Keep boot and service messages from drawing over the greeter.
-  systemd.services.greetd.serviceConfig = {
-    Type = "idle";
-    StandardError = "journal";
-  };
+  # Login: plain getty on the console, no display manager. Logging in on tty1
+  # starts niri (see modules/home/desktop/niri.nix); other ttys stay shells.
 
   environment.systemPackages = [ pkgs.xwayland-satellite ]; # X11 apps under niri
 

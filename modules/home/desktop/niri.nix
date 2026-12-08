@@ -13,6 +13,29 @@ let
   makoctl = "${pkgs.mako}/bin/makoctl";
   term = exe pkgs.ghostty;
 
+  # Starts niri from a console login. Does what upstream niri-session does,
+  # minus its bare `systemctl --user import-environment`, which prints a
+  # deprecation warning; dbus-update-activation-environment --systemd hands
+  # the login environment to both systemd and dbus instead.
+  niri-start = pkgs.writeShellApplication {
+    name = "niri-start";
+    runtimeInputs = [
+      pkgs.systemd
+      pkgs.dbus
+    ];
+    text = ''
+      if systemctl --user -q is-active niri.service; then
+        echo 'A niri session is already running.' >&2
+        exit 1
+      fi
+      systemctl --user reset-failed
+      dbus-update-activation-environment --systemd --all
+      systemctl --user --wait start niri.service
+      systemctl --user start --job-mode=replace-irreversibly niri-shutdown.target
+      systemctl --user unset-environment WAYLAND_DISPLAY DISPLAY XDG_SESSION_TYPE XDG_CURRENT_DESKTOP NIRI_SOCKET
+    '';
+  };
+
   workspaceBinds = lib.concatMapStrings (
     i:
     let
@@ -33,6 +56,16 @@ in
       default = "caps:escape";
     };
   };
+
+  config.home.packages = [ niri-start ];
+
+  # Logging in on tty1 starts niri; quitting niri logs out (exec), so a
+  # crashed session never leaves an unlocked shell behind.
+  config.programs.zsh.profileExtra = ''
+    if [ -z "$WAYLAND_DISPLAY" ] && [ "$XDG_VTNR" = 1 ]; then
+      exec ${lib.getExe niri-start}
+    fi
+  '';
 
   config.my.matugen.templates.niri = {
     target = "${config.xdg.configHome}/niri/colors.kdl";
@@ -66,6 +99,9 @@ in
     }
 
     layout {
+        // Workspaces are see-through, so the wallpaper (placed in the
+        // backdrop below) shows behind windows as well as in the overview.
+        background-color "transparent"
         gaps 8
         center-focused-column "never"
         default-column-width { proportion 0.5; }
