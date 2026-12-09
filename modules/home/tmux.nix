@@ -3,7 +3,7 @@
 
 let
   cfg = config.my.tmux;
-  c = config.my.theme.colors;
+  c = config.lib.stylix.colors.withHashtag;
   tmux = config.programs.tmux.package;
   resurrect = pkgs.tmuxPlugins.resurrect;
 in
@@ -61,28 +61,21 @@ in
           # Mouse selection stays in copy mode instead of copying on release
           unbind -T copy-mode-vi MouseDragEnd1Pane
 
-          # Colours: my.theme defaults, overridden by ~/.config/tmux/colors.conf
-          # when the desktop generates one from the wallpaper (re-read on attach).
-          set -g @c_fg "${c.fg}"
-          set -g @c_accent "${c.accent}"
-          set -g @c_warn "${c.warn}"
-          set -g @c_muted "${c.comment}"
-          set -g status-style "bg=default,fg=${c.fg}"
-          set -g pane-border-style "fg=${c.border}"
-          set -g pane-active-border-style "fg=${c.accent}"
-          set -g message-style "bg=default,fg=${c.accent}"
-          set -g mode-style "bg=${c.selection},fg=${c.fg}"
-          source-file -q ~/.config/tmux/colors.conf
-          set-hook -g client-attached "source-file -q ~/.config/tmux/colors.conf"
+          # Colours from the Stylix palette (base16 roles)
+          set -g status-style "bg=default,fg=${c.base05}"
+          set -g pane-border-style "fg=${c.base02}"
+          set -g pane-active-border-style "fg=${c.base0D}"
+          set -g message-style "bg=default,fg=${c.base0D}"
+          set -g mode-style "bg=${c.base02},fg=${c.base05}"
 
           # Status bar
           set -g status-justify centre
           set -g status-left-length 30
-          set -g status-left "#{?client_prefix,#[fg=#{@c_warn}],#[fg=#{@c_accent}]}#[bold] #S "
-          set -g status-right "#[fg=#{@c_muted}]#h  %H:%M "
+          set -g status-left "#{?client_prefix,#[fg=${c.base0A}],#[fg=${c.base0D}]}#[bold] #S "
+          set -g status-right "#[fg=${c.base03}]#h  %H:%M "
           set -g window-status-separator ""
-          set -g window-status-format "#[fg=#{@c_muted}] #I #W "
-          set -g window-status-current-format "#[fg=#{@c_accent},bold] #I #W "
+          set -g window-status-format "#[fg=${c.base03}] #I #W "
+          set -g window-status-current-format "#[fg=${c.base0D},bold] #I #W "
         '';
       };
     }

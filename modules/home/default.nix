@@ -8,7 +8,6 @@ in
 {
   imports = [
     ./git.nix
-    ./theme.nix
     ./tmux.nix
     ./nvim.nix
     ./shell.nix

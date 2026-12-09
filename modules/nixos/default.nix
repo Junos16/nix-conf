@@ -2,6 +2,8 @@
 { lib, pkgs, user, ... }:
 
 {
+  imports = [ ./theme.nix ];
+
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"

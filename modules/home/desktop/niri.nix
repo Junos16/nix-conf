@@ -3,6 +3,7 @@
 
 let
   cfg = config.my.niri;
+  c = config.lib.stylix.colors.withHashtag;
 
   # spawn with absolute paths, so binds work whatever niri's PATH is
   spawn = args: ''spawn ${lib.concatMapStringsSep " " (a: ''"${a}"'') args};'';
@@ -67,18 +68,6 @@ in
     fi
   '';
 
-  config.my.matugen.templates.niri = {
-    target = "${config.xdg.configHome}/niri/colors.kdl";
-    template = ''
-      layout {
-          focus-ring {
-              active-color "{{colors.primary.default.hex}}"
-              inactive-color "{{colors.outline_variant.default.hex}}"
-          }
-      }
-    '';
-  };
-
   config.xdg.configFile."niri/config.kdl".text = ''
     // Managed by home-manager: modules/home/desktop/niri.nix
 
@@ -112,8 +101,8 @@ in
         }
         focus-ring {
             width 2
-            active-color "#7aa2f7"
-            inactive-color "#414868"
+            active-color "${c.base0D}"
+            inactive-color "${c.base02}"
         }
         border { off; }
         shadow {
@@ -124,9 +113,6 @@ in
             color "#00000070"
         }
     }
-
-    // Focus ring colours from the wallpaper (template below).
-    include optional=true "colors.kdl"
 
     cursor {
         xcursor-theme "${config.home.pointerCursor.name}"

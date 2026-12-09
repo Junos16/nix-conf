@@ -1,5 +1,5 @@
 # Linux graphical session on niri: apps that need a display.
-{ config, inputs, pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 let
   system = pkgs.stdenv.hostPlatform.system;
@@ -10,17 +10,22 @@ in
     inputs.zen-browser.homeModules.twilight
     ../ghostty.nix
     ./niri.nix
-    ./matugen.nix
-    ./gtk.nix
+    ./wallpaper.nix
     ./bar.nix
     ./launcher.nix
     ./notifications.nix
     ./lock.nix
   ];
 
+  # GTK apps take colours, fonts and the cursor from Stylix; icons from here.
+  stylix.targets.gtk.enable = true;
+  gtk.iconTheme = {
+    name = "Adwaita";
+    package = pkgs.adwaita-icon-theme;
+  };
+
   home.packages =
-    [ config.my.theme.font.uiPackage ]
-    ++ (with pkgs; [
+    (with pkgs; [
       wl-clipboard
 
       qpdfview
@@ -47,6 +52,7 @@ in
   services.polkit-gnome.enable = true;
 
   programs.zathura.enable = true;
+  stylix.targets.zathura.enable = true;
   programs.firefox.enable = true;
 
   programs.zen-browser = {

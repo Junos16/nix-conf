@@ -1,4 +1,4 @@
-# Top bar: the laptop's Waybar layout, coloured from the wallpaper.
+# Top bar: the laptop's Waybar layout, coloured from the Stylix palette.
 # Keyboard-first: no click-out panels. The clock's calendar shows on hover
 # (scroll: change month, right-click: month/year view, middle-click: today).
 { config, lib, pkgs, ... }:
@@ -6,11 +6,28 @@
 let
   wpctl = "${pkgs.wireplumber}/bin/wpctl";
   term = lib.getExe pkgs.ghostty;
+  c = config.lib.stylix.colors.withHashtag;
+
+  # CSS colour names used below, mapped to base16 roles.
+  colors = {
+    surface = c.base00;
+    on_surface = c.base05;
+    on_surface_variant = c.base04;
+    outline = c.base03;
+    primary = c.base0D;
+    on_primary = c.base00;
+    secondary = c.base0C;
+    tertiary = c.base0E;
+    error = c.base08;
+    on_error = c.base00;
+  };
 in
 {
   options.my.bar.laptop = lib.mkEnableOption "battery and backlight modules";
 
   config = {
+    home.packages = [ pkgs.nerd-fonts.iosevka ];
+
     programs.waybar = {
       enable = true;
       systemd.enable = true;
@@ -156,10 +173,10 @@ in
       };
 
       style = ''
-        @import url("file://${config.xdg.configHome}/waybar/colors.css");
+        ${lib.concatStrings (lib.mapAttrsToList (name: hex: "@define-color ${name} ${hex};\n") colors)}
 
         * {
-          font-family: "${config.my.theme.font.ui}", monospace;
+          font-family: "Iosevka Nerd Font", monospace;
           font-size: 12px;
           font-weight: 600;
           border: none;
@@ -237,22 +254,6 @@ in
         #mpris.paused { color: @on_surface_variant; }
         #network.disconnected { color: @outline; }
       '';
-    };
-
-    my.matugen.templates.waybar = {
-      target = "${config.xdg.configHome}/waybar/colors.css";
-      template = lib.concatMapStrings (role: "@define-color ${role} {{colors.${role}.default.hex}};\n") [
-        "surface"
-        "on_surface"
-        "on_surface_variant"
-        "outline"
-        "primary"
-        "on_primary"
-        "secondary"
-        "tertiary"
-        "error"
-        "on_error"
-      ];
     };
   };
 }

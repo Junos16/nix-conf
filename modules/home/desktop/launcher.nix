@@ -3,8 +3,6 @@
 { config, lib, pkgs, ... }:
 
 let
-  configHome = config.xdg.configHome;
-
   powermenu = pkgs.writeShellApplication {
     name = "powermenu";
     runtimeInputs = [
@@ -29,12 +27,11 @@ in
 {
   home.packages = [ powermenu ];
 
+  stylix.targets.fuzzel.enable = true;
   programs.fuzzel = {
     enable = true;
     settings = {
       main = {
-        include = "${configHome}/fuzzel/colors.ini";
-        font = "${config.my.theme.font.ui}:size=12";
         terminal = "${lib.getExe pkgs.ghostty} -e";
         icon-theme = config.gtk.iconTheme.name;
         prompt = ''"❯ "'';
@@ -50,22 +47,5 @@ in
         radius = 12;
       };
     };
-  };
-
-  my.matugen.templates.fuzzel = {
-    target = "${configHome}/fuzzel/colors.ini";
-    template = ''
-      [colors]
-      background={{colors.surface.default.hex_stripped}}b3
-      text={{colors.on_surface.default.hex_stripped}}ff
-      prompt={{colors.primary.default.hex_stripped}}ff
-      placeholder={{colors.outline.default.hex_stripped}}ff
-      input={{colors.on_surface.default.hex_stripped}}ff
-      match={{colors.primary.default.hex_stripped}}ff
-      selection={{colors.secondary_container.default.hex_stripped}}ff
-      selection-text={{colors.on_secondary_container.default.hex_stripped}}ff
-      selection-match={{colors.primary.default.hex_stripped}}ff
-      border={{colors.primary.default.hex_stripped}}80
-    '';
   };
 }

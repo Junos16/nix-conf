@@ -15,6 +15,7 @@
 
   # Ctrl-R history, Ctrl-T files, Alt-C cd
   programs.fzf.enable = true;
+  stylix.targets.fzf.enable = true;
 
   # Entering a project loads its dev shell (language servers, toolchains).
   programs.direnv = {
