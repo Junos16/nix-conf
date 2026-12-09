@@ -11,6 +11,7 @@ in
     ../ghostty.nix
     ./niri.nix
     ./wallpaper.nix
+    ./files.nix
     ./bar.nix
     ./launcher.nix
     ./notifications.nix
@@ -58,5 +59,17 @@ in
   programs.zen-browser = {
     enable = true;
     setAsDefaultBrowser = true;
+    # Save/open dialogs through the portal, i.e. yazi (desktop/files.nix).
+    policies.Preferences."widget.use-xdg-desktop-portal.file-picker" = {
+      Value = 1;
+      Status = "default";
+    };
+  };
+
+  # Links these apps registered themselves before mimeapps.list was managed.
+  xdg.mimeApps.defaultApplications = {
+    "x-scheme-handler/codex" = "chatgpt.desktop";
+    "x-scheme-handler/antigravity" = "antigravity.desktop";
+    "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";
   };
 }

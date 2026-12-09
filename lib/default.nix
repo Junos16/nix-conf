@@ -45,6 +45,9 @@ in
           home-manager = {
             useGlobalPkgs = true;
             extraSpecialArgs = args;
+            # A file home-manager now manages but that already exists (written
+            # by an app, or left on a fresh machine) is renamed, not a failure.
+            backupFileExtension = "hm-backup";
             users.${user.name} = import ../hosts/${hostname}/home.nix;
           };
         }

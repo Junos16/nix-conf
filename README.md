@@ -21,10 +21,12 @@ modules/
   home/tmux.nix        tmux; my.tmux.server = true adds a systemd tmux server
   home/nvim.nix        Neovim via nixvim (config lives in modules/nixvim)
   home/shell.nix       zsh (stock oh-my-zsh + vi-mode), fzf, direnv
+  home/yazi.nix        yazi file manager (`y` in the shell, Mod+E on the desktop)
   nixvim/              the Neovim config; also built as packages.<system>.nvim
   home/ghostty.nix     terminal (Linux desktop now, macOS later)
   home/desktop/        Linux graphical session: niri, waybar, rofi, mako,
-                       swaylock/swayidle, wallpaper (swaybg), apps
+                       swaylock/swayidle, wallpaper (swaybg), apps;
+                       files.nix: GUI file dialogs and "open folder" use yazi
 ```
 
 `modules/home/default.nix` must stay portable: nothing Linux- or

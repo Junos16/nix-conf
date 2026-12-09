@@ -20,4 +20,27 @@
     alsa.enable = true;
     pulse.enable = true;
   };
+
+  # Save/open dialogs run yazi in a terminal instead of the GTK dialog
+  # (termfilechooser portal; its settings are in home/desktop/files.nix).
+  xdg.portal = {
+    extraPortals = [ pkgs.xdg-desktop-portal-termfilechooser ];
+    # niri's own portal choices, with the file chooser swapped.
+    config.niri = {
+      default = [
+        "gnome"
+        "gtk"
+      ];
+      "org.freedesktop.impl.portal.Access" = [ "gtk" ];
+      "org.freedesktop.impl.portal.Notification" = [ "gtk" ];
+      "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
+      "org.freedesktop.impl.portal.FileChooser" = [ "termfilechooser" ];
+    };
+  };
+
+  # Opening a terminal program from a GUI app (yazi for a folder) uses Ghostty.
+  xdg.terminal-exec = {
+    enable = true;
+    settings.default = [ "com.mitchellh.ghostty.desktop" ];
+  };
 }

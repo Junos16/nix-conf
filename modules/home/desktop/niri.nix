@@ -134,9 +134,12 @@ in
         default-floating-position x=24 y=24 relative-to="bottom-right"
     }
 
+    // File picker for GUI apps: yazi in a terminal (desktop/files.nix).
     window-rule {
-        match app-id="^zen" title="^(Save File|Enter name of file to save to.*)$"
+        match title="^termfilechooser$"
         open-floating true
+        default-column-width { proportion 0.6; }
+        default-window-height { proportion 0.6; }
     }
 
     // Glass behind the launcher and notifications.
@@ -156,6 +159,7 @@ in
         Mod+Tab hotkey-overlay-title="Windows" { ${spawn [ (exe config.programs.rofi.finalPackage) "-show" "window" ]} }
         Mod+X hotkey-overlay-title="Power menu" { ${spawn [ "${config.home.profileDirectory}/bin/powermenu" ]} }
         Mod+Ctrl+L hotkey-overlay-title="Lock" { ${spawn [ "${pkgs.systemd}/bin/loginctl" "lock-session" ]} }
+        Mod+E hotkey-overlay-title="Files" { ${spawn [ term "-e" (exe config.programs.yazi.package) ]} }
         Mod+A hotkey-overlay-title="Audio mixer" { ${spawn [ term "-e" (exe pkgs.pulsemixer) ]} }
         Mod+N hotkey-overlay-title="Dismiss notification" { ${spawn [ makoctl "dismiss" ]} }
         Mod+Shift+N hotkey-overlay-title="Restore notification" { ${spawn [ makoctl "restore" ]} }

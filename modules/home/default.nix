@@ -11,6 +11,7 @@ in
     ./tmux.nix
     ./nvim.nix
     ./shell.nix
+    ./yazi.nix
   ];
 
   home.username = user.name;
@@ -24,7 +25,6 @@ in
       fzf
       ripgrep
       jq
-      yazi
       btop
     ])
     ++ (with aiPkgs; [
