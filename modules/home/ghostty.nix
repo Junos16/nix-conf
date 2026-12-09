@@ -25,6 +25,10 @@
       cursor-style = "block";
       cursor-style-blink = true;
 
+      # Over SSH, install Ghostty's terminfo on the server (or fall back to
+      # xterm-256color), so TUIs like nvtop work there.
+      shell-integration-features = "ssh-terminfo,ssh-env";
+
       mouse-hide-while-typing = true;
       confirm-close-surface = false;
       app-notifications = "no-config-reload";
