@@ -23,7 +23,7 @@ modules/
   home/shell.nix       zsh (stock oh-my-zsh + vi-mode), fzf, direnv
   nixvim/              the Neovim config; also built as packages.<system>.nvim
   home/ghostty.nix     terminal (Linux desktop now, macOS later)
-  home/desktop/        Linux graphical session: niri, waybar, fuzzel, mako,
+  home/desktop/        Linux graphical session: niri, waybar, rofi, mako,
                        swaylock/swayidle, wallpaper (swaybg), apps
 ```
 

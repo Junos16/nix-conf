@@ -141,7 +141,7 @@ in
 
     // Glass behind the launcher and notifications.
     layer-rule {
-        match namespace="^(launcher|notifications)$"
+        match namespace="^(rofi|notifications)$"
         geometry-corner-radius 10
         background-effect {
             blur true
@@ -152,7 +152,8 @@ in
         Mod+Shift+Slash { show-hotkey-overlay; }
 
         Mod+Return hotkey-overlay-title="Terminal" { ${spawn [ term ]} }
-        Mod+D hotkey-overlay-title="Launcher" { ${spawn [ (exe pkgs.fuzzel) ]} }
+        Mod+D hotkey-overlay-title="Launcher" { ${spawn config.my.launcher} }
+        Mod+Tab hotkey-overlay-title="Windows" { ${spawn [ (exe config.programs.rofi.finalPackage) "-show" "window" ]} }
         Mod+X hotkey-overlay-title="Power menu" { ${spawn [ "${config.home.profileDirectory}/bin/powermenu" ]} }
         Mod+Ctrl+L hotkey-overlay-title="Lock" { ${spawn [ "${pkgs.systemd}/bin/loginctl" "lock-session" ]} }
         Mod+A hotkey-overlay-title="Audio mixer" { ${spawn [ term "-e" (exe pkgs.pulsemixer) ]} }
