@@ -23,17 +23,18 @@
 
   time.timeZone = lib.mkDefault "Asia/Kolkata";
 
-  i18n.defaultLocale = lib.mkDefault "en_IN";
-  i18n.extraLocaleSettings = lib.mkDefault {
-    LC_ADDRESS = "en_IN";
-    LC_IDENTIFICATION = "en_IN";
-    LC_MEASUREMENT = "en_IN";
-    LC_MONETARY = "en_IN";
-    LC_NAME = "en_IN";
-    LC_NUMERIC = "en_IN";
-    LC_PAPER = "en_IN";
-    LC_TELEPHONE = "en_IN";
-    LC_TIME = "en_IN";
+  # Indian English (dates, units, currency) for every category. LANG spells
+  # out the charset so every library sees UTF-8 (xkbcommon would otherwise
+  # assume Latin-1 and find no compose table for dead keys). glibc names that
+  # locale plain "en_IN", so the locale archive is built from its real name.
+  i18n.defaultLocale = "en_IN.UTF-8";
+  i18n.glibcLocales = pkgs.glibcLocales.override {
+    allLocales = false;
+    locales = [
+      "C.UTF-8/UTF-8"
+      "en_US.UTF-8/UTF-8"
+      "en_IN/UTF-8"
+    ];
   };
 
   # Set a password with `passwd` after the first boot.
