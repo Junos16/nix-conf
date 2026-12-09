@@ -20,7 +20,7 @@ in
     ../../modules/home/desktop
   ];
 
-  my.wallpaper = "${config.home.homeDirectory}/Pictures/Wallpapers/mima2.jpg";
+  my.wallpaper = "${config.home.homeDirectory}/Pictures/Wallpapers/mima.png";
 
   # Lab PC lingers and is reached over SSH: keep a tmux server running.
   my.tmux.server = true;

@@ -2,7 +2,6 @@
 { config, lib, pkgs, ... }:
 
 let
-  cfg = config.my.niri;
   c = config.lib.stylix.colors.withHashtag;
 
   # spawn with absolute paths, so binds work whatever niri's PATH is
@@ -47,17 +46,6 @@ let
   ) (lib.range 1 9);
 in
 {
-  options.my.niri.keyboard = {
-    layout = lib.mkOption {
-      type = lib.types.str;
-      default = "us";
-    };
-    options = lib.mkOption {
-      type = lib.types.str;
-      default = "caps:escape";
-    };
-  };
-
   config.home.packages = [ niri-start ];
 
   # Logging in on tty1 starts niri; quitting niri logs out (exec), so a
@@ -72,11 +60,9 @@ in
     // Managed by home-manager: modules/home/desktop/niri.nix
 
     input {
+        // No xkb block: niri takes layout and options (caps:escape) from
+        // the system keyboard setting (modules/nixos/default.nix).
         keyboard {
-            xkb {
-                layout "${cfg.keyboard.layout}"
-                options "${cfg.keyboard.options}"
-            }
             numlock
         }
         touchpad {
@@ -88,9 +74,6 @@ in
     }
 
     layout {
-        // Workspaces are see-through, so the wallpaper (placed in the
-        // backdrop below) shows behind windows as well as in the overview.
-        background-color "transparent"
         gaps 8
         center-focused-column "never"
         default-column-width { proportion 0.5; }
@@ -99,24 +82,29 @@ in
             proportion 0.5
             proportion 0.66667
         }
-        focus-ring {
-            width 2
-            active-color "${c.base0D}"
-            inactive-color "${c.base02}"
+        // Thin border like the laptop's Hyprland; no extra focus ring.
+        focus-ring { off; }
+        border {
+            width 1
+            active-color "${c.base0D}aa"
+            inactive-color "${c.base03}aa"
         }
-        border { off; }
         shadow {
             on
-            softness 30
-            spread 4
-            offset x=0 y=6
-            color "#00000070"
+            softness 12
+            spread 2
+            offset x=0 y=0
+            color "#000000aa"
         }
     }
 
     cursor {
         xcursor-theme "${config.home.pointerCursor.name}"
         xcursor-size ${toString config.home.pointerCursor.size}
+    }
+
+    overview {
+        backdrop-color "${c.base01}"
     }
 
     prefer-no-csd
@@ -129,7 +117,7 @@ in
 
     // Glass: rounded windows, blur behind translucent terminals.
     window-rule {
-        geometry-corner-radius 10
+        geometry-corner-radius 5
         clip-to-geometry true
     }
 
@@ -158,12 +146,6 @@ in
         background-effect {
             blur true
         }
-    }
-
-    // Show the wallpaper behind the overview.
-    layer-rule {
-        match namespace="^wallpaper$"
-        place-within-backdrop true
     }
 
     binds {

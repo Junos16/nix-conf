@@ -66,5 +66,5 @@ The wallpaper is set per host and stays outside this repo, e.g. in
 `hosts/iitk-lab/home.nix`:
 
 ```nix
-my.wallpaper = "${config.home.homeDirectory}/Pictures/Wallpapers/mima2.jpg";
+my.wallpaper = "${config.home.homeDirectory}/Pictures/Wallpapers/mima.png";
 ```

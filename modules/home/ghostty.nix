@@ -1,29 +1,33 @@
 # Terminal emulator. Deliberately plain: tabs, splits and sessions are tmux's job.
-# Colours, font and opacity come from Stylix (modules/nixos/theme.nix).
-{ pkgs, ... }:
+# Looks like the laptop's kitty: Tokyo Night Night, JetBrains Mono 9.5,
+# translucent (niri blurs the wallpaper behind it, see desktop/niri.nix).
+{ config, pkgs, ... }:
 
 {
-  stylix.targets.ghostty.enable = true;
-
   programs.ghostty = {
     enable = true;
     # nixpkgs builds ghostty from source on Linux; macOS uses the signed app.
     package = if pkgs.stdenv.isDarwin then pkgs.ghostty-bin else pkgs.ghostty;
 
     settings = {
-      app-notifications = "no-config-reload";
+      # Ghostty's bundled copy of the Tokyo Night theme: the same palette as
+      # Stylix's, plus the distinct bright colours base16 can't express.
+      theme = "TokyoNight Night";
+      font-family = config.stylix.fonts.monospace.name;
+      font-size = 9.5;
+      background-opacity = config.stylix.opacity.terminal;
+      background-blur = true;
 
       window-decoration = false;
       window-padding-x = 10;
       window-padding-y = 8;
-      # Glass: niri blurs what's behind (see desktop/niri.nix).
-      background-blur = true;
 
       cursor-style = "block";
       cursor-style-blink = true;
 
       mouse-hide-while-typing = true;
       confirm-close-surface = false;
+      app-notifications = "no-config-reload";
     };
   };
 }

@@ -13,6 +13,14 @@
 
   networking.networkmanager.enable = true;
 
+  # Keyboard for every session: the console (and tty login), niri (which reads
+  # it from systemd-localed) and X11 apps. Hosts may change the layout.
+  services.xserver.xkb = {
+    layout = lib.mkDefault "us";
+    options = "caps:escape";
+  };
+  console.useXkbConfig = true;
+
   time.timeZone = lib.mkDefault "Asia/Kolkata";
 
   i18n.defaultLocale = lib.mkDefault "en_IN";

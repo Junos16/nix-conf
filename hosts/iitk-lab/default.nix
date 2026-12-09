@@ -11,11 +11,6 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "";
-  };
-
   # Keep user services (iitk-net keepalive) running without a login.
   users.users.${user.name}.linger = true;
 
